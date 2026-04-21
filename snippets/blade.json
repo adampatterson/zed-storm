@@ -1,0 +1,307 @@
+{
+  "Blade @if": {
+    "prefix": "@if",
+    "body": [
+      "@if (${1:condition})",
+      "    $0",
+      "@endif"
+    ],
+    "description": "Blade if"
+  },
+  "Blade @endif": {
+    "prefix": "@endif",
+    "body": [
+      "@endif"
+    ],
+    "description": "Blade end if"
+  },
+  "Blade @ifelse": {
+    "prefix": "@ifelse",
+    "body": [
+      "@if (${1:condition})",
+      "    ${2:// content}",
+      "@else",
+      "    ${3:// content}",
+      "@endif"
+    ],
+    "description": "Blade if-else"
+  },
+  "Blade @foreach": {
+    "prefix": "@foreach",
+    "body": [
+      "@foreach (${1:\\$items} as ${2:\\$item})",
+      "    $0",
+      "@endforeach"
+    ],
+    "description": "Blade foreach"
+  },
+  "Blade @forelse": {
+    "prefix": "@forelse",
+    "body": [
+      "@forelse (${1:\\$items} as ${2:\\$item})",
+      "    ${3:// content}",
+      "@empty",
+      "    ${4:// empty state}",
+      "@endforelse"
+    ],
+    "description": "Blade forelse"
+  },
+  "Blad @switch": {
+    "prefix": "@switch",
+    "body": [
+      "@switch(${1:\\$variable})",
+      "    @case(${2:value1})",
+      "        ${3:// content}",
+      "        @break",
+      "    @case(${4:value2})",
+      "        ${5:// content}",
+      "        @break",
+      "    @default",
+      "        ${6:// default content}",
+      "@endswitch"
+    ],
+    "description": "Blade switch statement"
+  },
+  "Blade @extends": {
+    "prefix": "@extends",
+    "body": [
+      "@extends('${1:layouts.app}')"
+    ],
+    "description": "Extend a Blade layout"
+  },
+  "Blade @include": {
+    "prefix": "@include",
+    "body": [
+      "@include('${1:view.name}')",
+      "$0"
+    ],
+    "description": "Blade include view"
+  },
+  "Blade @section": {
+    "prefix": "@section",
+    "body": [
+      "@section('${1:name}')",
+      "    ${2:// content}",
+      "@endsection"
+    ],
+    "description": "Blade section"
+  },
+  "Blade @endsection": {
+    "prefix": "@endsection",
+    "body": [
+      "@endsection"
+    ],
+    "description": "Blade end section"
+  },
+  "Blade @yield": {
+    "prefix": "@yield",
+    "body": [
+      "@yield('${1:name}')"
+    ],
+    "description": "Yield section content"
+  },
+  "Blade Component": {
+    "prefix": "component",
+    "body": [
+      "<x-${1:component-name} ${2::attribute=\"value\"}>",
+      "    ${3:// content}",
+      "</x-${1:component-name}>"
+    ],
+    "description": "Blade component"
+  },
+  "Blade Slot": {
+    "prefix": "slot",
+    "body": [
+      "<x-slot:${1:name}>",
+      "    ${2:// content}",
+      "</x-slot>"
+    ],
+    "description": "Named slot"
+  },
+  "Blade @props": {
+    "prefix": "@props",
+    "body": [
+      "@props(['${1:attribute}' => ${2:'default'}])"
+    ],
+    "description": "Component props"
+  },
+  "Blade @push": {
+    "prefix": "@push",
+    "body": [
+      "@push('${1:stack-name}')",
+      "    ${2:// content}",
+      "@endpush"
+    ],
+    "description": "Blade push content to stack"
+  },
+  "Blade @stack": {
+    "prefix": "@stack",
+    "body": [
+      "@stack('${1:stack-name}')"
+    ],
+    "description": "Blade render a stack"
+  },
+  "Blade @class": {
+    "prefix": "@class",
+    "body": [
+      "@class(['${1:font-bold}'])$0"
+    ],
+    "description": "Blade class array"
+  },
+  "Blade @class conditional": {
+    "prefix": "@class:",
+    "body": [
+      "@class(['${1:font-bold}' => ${2:\\$isActive}])$0"
+    ],
+    "description": "Blade conditional class array"
+  },
+  "Blade @csrf": {
+    "prefix": "@csrf",
+    "body": "@csrf$0",
+    "description": "Blade csrf"
+  },
+  "Blade @php": {
+    "prefix": "@php",
+    "body": [
+      "@php('${1:field}')",
+      "    ${$2:code}",
+      "@endphp",
+      "$0"
+    ],
+    "description": "Blade php"
+  },
+  "Blade @endphp": {
+    "prefix": "@endphp",
+    "body": "@endphp$0",
+    "description": "Blade endphp"
+  },
+  "Blade @error": {
+    "prefix": "@error",
+    "body": [
+      "@error('${1:field}')",
+      "    <p class=\"text-sm text-red-600\">{{ $message }}</p>",
+      "@enderror",
+      "$0"
+    ],
+    "description": "Blade error block"
+  },
+  "Blade @dd": {
+    "prefix": "@dd",
+    "body": [
+      "@dd(${1:\\$variable})"
+    ],
+    "description": "Blade Dump and die"
+  },
+  "Blade @dump": {
+    "prefix": "@dump",
+    "body": [
+      "@dump(${1:\\$variable})"
+    ],
+    "description": "Blade Dump variable"
+  },
+  "Blade @ray": {
+    "prefix": "@ray",
+    "body": [
+      "@ray(${1:\\$variable})"
+    ],
+    "description": "Blade Ray"
+  },
+  "Blade @method": {
+    "prefix": "@method",
+    "body": [
+      "@method('${1|PUT,PATCH,DELETE|}')"
+    ],
+    "description": "HTTP method spoofing"
+  },
+  "Blade @auth": {
+    "prefix": "@auth",
+    "body": [
+      "@auth",
+      "    ${1:// authenticated content}",
+      "@endauth"
+    ],
+    "description": "Blade check if user is authenticated"
+  },
+  "Blade @guest": {
+    "prefix": "@guest",
+    "body": [
+      "@guest",
+      "    ${1:// guest content}",
+      "@endguest"
+    ],
+    "description": "Blade check if user is guest"
+  },
+  "Blade @can": {
+    "prefix": "@can",
+    "body": [
+      "@can('${1:ability}', ${2:\\$model})",
+      "    ${3:// authorized content}",
+      "@endcan"
+    ],
+    "description": "Blade authorization check"
+  },
+  "Blade @session": {
+    "prefix": "@session",
+    "body": [
+      "@session('${1:key}')",
+      "    ${2:// content}",
+      "@endsession"
+    ],
+    "description": "Blade check if session has key"
+  },
+  "Blade @once": {
+    "prefix": "@once",
+    "body": [
+      "@once",
+      "    ${1:// content rendered once}",
+      "@endonce"
+    ],
+    "description": "Blade render content once per rendering cycle"
+  },
+  "Blade @env": {
+    "prefix": "@env",
+    "body": [
+      "@env('${1:local}')",
+      "    ${2:// environment specific content}",
+      "@endenv"
+    ],
+    "description": "Blade environment specific content"
+  },
+  "Blade @production": {
+    "prefix": "@production",
+    "body": [
+      "@production",
+      "    ${1:// production only content}",
+      "@endproduction"
+    ],
+    "description": "Production environment check"
+  },
+  "Blade Asset Helper": {
+    "prefix": "asset",
+    "body": [
+      "{{ asset('${1:path}') }}"
+    ],
+    "description": "Blade Generate asset URL"
+  },
+  "Blade Route Helper": {
+    "prefix": "route",
+    "body": [
+      "{{ route('${1:name}') }}"
+    ],
+    "description": "Blade Generate named route URL"
+  },
+  "Blade URL Helper": {
+    "prefix": "url",
+    "body": [
+      "{{ url('${1:path}') }}"
+    ],
+    "description": "Blasde Generate URL"
+  },
+  "Blade Old Input Helper": {
+    "prefix": "old",
+    "body": [
+      "{{ old('${1:field}', ${2:'default'}) }}"
+    ],
+    "description": "Retrieve old input"
+  }
+}
